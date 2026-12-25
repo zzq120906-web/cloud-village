@@ -19,3 +19,9 @@ CREATE TABLE IF NOT EXISTS cards (
   FOREIGN KEY(tree_id) REFERENCES trees(id)
 );
 CREATE INDEX IF NOT EXISTS cards_tree_created ON cards(tree_id, created_at);
+CREATE TABLE IF NOT EXISTS card_rate_limits (
+  bucket_key TEXT NOT NULL,
+  bucket_start INTEGER NOT NULL,
+  hits INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (bucket_key,bucket_start)
+);
