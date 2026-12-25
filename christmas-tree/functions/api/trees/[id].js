@@ -14,4 +14,4 @@ export async function onRequestPut({request,params,env}) {
   await env.DB.prepare("UPDATE trees SET title=?,owner=?,decorations_json=?,updated_at=? WHERE id=?")
     .bind(String(body.title||"我的圣诞树").slice(0,28),String(body.owner||"访客").slice(0,20),JSON.stringify(body.decorations||[]),Date.now(),id).run();
   return Response.json({ok:true});
-}\n
+}
